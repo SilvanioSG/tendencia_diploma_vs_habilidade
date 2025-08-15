@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Tendência: Diploma vs Habilidade</title>
+  <link rel="icon" href="https://www.silvaniogois.com.br/favicon.ico" type="image/x-icon" />
+  <style>
+    body { font-family: Arial, sans-serif; color: #333; background-color: #f9f9f9; }
+    header { background-color: #27628d; color: #fff; padding: 20px; text-align: center; }
+    footer { background-color: #27628d; color: #fff; padding: 10px; text-align: center; }
+    section { padding: 20px; background-color: #e6f0fa; border-radius: 10px; margin: 20px auto; max-width: 800px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); position: relative; }
+    section::before { content: '\f0c8'; font-family: FontAwesome; position: absolute; top: -10px; left: 20px; font-size: 24px; color: #27628d; }
+    table { border-collapse: collapse; width: 100%; margin-top: 20px; background-color: #fff; border-radius: 5px; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    table th, table td { border: 1px solid #333; padding: 8px; text-align: center; transition: background-color 0.3s ease; }
+    table tr:hover { background-color: #f1f1f1; }
+    h2 { color: #27628d; text-shadow: 1px 1px 2px rgba(0,0,0,0.2); }
+    canvas { background-color: #fff; border: 1px solid #ccc; border-radius: 5px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); }
+    footer a:hover { text-decoration: none; color: #ffeb3b; }
+  </style>
+</head>
+<body>
+
+  <!-- Cabeçalho -->
+  <header>
+    <div style="font-size:16px; font-weight:bold;">Silvanio Gois — Técnico em Administração e Edificações | Graduando em Processos Gerenciais | sg@silvaniogois.com.br | www.silvaniogois.com.br</div>
+  </header>
+
+  <main>
+    <section id="grafico">
+      <p>Nos últimos anos, o mercado corporativo tem demonstrado uma mudança significativa na forma de avaliar profissionais. Este gráfico demonstra a tendência de redução da importância de diplomas tradicionais e o aumento do valor atribuído às habilidades práticas, inovação e capacidade de entrega.</p>
+      <h2>Tendência de Mercado: Diploma vs Habilidade</h2>
+      <canvas id="trendChart" width="400" height="200"></canvas>
+      <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+      <script>
+        const ctx = document.getElementById('trendChart').getContext('2d');
+        const trendChart = new Chart(ctx, {
+          type: 'line',
+          data: {
+            labels: ['2010', '2015', '2020', '2025'],
+            datasets: [
+              { label: 'Peso do Diploma', data: [80, 70, 55, 40], borderColor: '#d9534f', borderWidth: 3, fill: false, tension: 0.2 },
+              { label: 'Peso das Skills', data: [20, 30, 45, 60], borderColor: '#5cb85c', borderWidth: 3, fill: false, tension: 0.2 }
+            ]
+          },
+          options: {
+            responsive: true,
+            plugins: { legend: { labels: { font: { size: 14 } } } },
+            scales: { y: { beginAtZero: true } }
+          }
+        });
+      </script>
+      <table>
+        <tr><th>Ano</th><th>Peso do Diploma</th><th>Peso das Skills</th></tr>
+        <tr><td>2010</td><td>80%</td><td>20%</td></tr>
+        <tr><td>2015</td><td>70%</td><td>30%</td></tr>
+        <tr><td>2020</td><td>55%</td><td>45%</td></tr>
+        <tr><td>2025</td><td>40%</td><td>60%</td></tr>
+      </table>
+      <p style="margin-top:20px;">Conclusão: O mercado atual valoriza cada vez mais a entrega real e as habilidades práticas do profissional em detrimento de diplomas formais. Empresas que priorizam o mérito, criatividade e capacidade de inovação tendem a obter equipes mais adaptáveis e eficientes, enquanto profissionais que demonstram resultados concretos se destacam e progridem mais rapidamente em suas carreiras.</p>
+    </section>
+  </main>
+
+  <!-- Rodapé -->
+  <footer>© 2025 Silvanio Gois — Todos os direitos reservados | <a href="https://www.silvaniogois.com.br" style="color:#fff; text-decoration: underline;">Retornar ao site</a></footer>
+
+</body>
+</html>
